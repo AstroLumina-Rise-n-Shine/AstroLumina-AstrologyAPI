@@ -7,6 +7,7 @@ import morgan from "morgan";
 import { env } from "./config/env.js";
 import {
   securityHeaders,
+  docsCsp,
   corsOriginGuard,
   corsMiddleware,
   rateLimiter,
@@ -20,6 +21,7 @@ import {
 import healthRouter from "./routes/health.js";
 import { metricsHandler, metricsMiddleware } from "./metrics.js";
 import astrologyRouter from "./routes/astrology.js";
+import { createDocsRouter } from "./docs/router.js";
 
 const isProduction = env.NODE_ENV === "production";
 
@@ -40,6 +42,7 @@ app.use(metricsMiddleware);
 
 // ─── Security ────────────────────────────────────────────────
 app.use(securityHeaders);
+app.use(docsCsp);
 app.use(permissionsPolicy);
 app.use(corsOriginGuard);
 app.use(corsMiddleware);
@@ -70,6 +73,7 @@ app.get("/robots.txt", (_req, res) => {
 // ─── Routes ──────────────────────────────────────────────────
 app.use(healthRouter);
 app.use(astrologyRouter);
+app.use(createDocsRouter(env.NODE_ENV));
 
 // ─── Error handling ──────────────────────────────────────────
 app.use(payloadTooLargeHandler);
