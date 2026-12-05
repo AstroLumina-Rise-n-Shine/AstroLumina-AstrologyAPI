@@ -51,7 +51,7 @@ function safeString(maxLength: number) {
     });
 }
 
-const birthDataSchema = z.object({
+export const birthDataSchema = z.object({
   longitude: z.number().min(-180).max(180),
   latitude: z.number().min(-90).max(90),
   year: z.number().int().min(1).max(3000),
@@ -62,6 +62,20 @@ const birthDataSchema = z.object({
   city: safeString(100),
   nation: safeString(100),
   name: safeString(100),
+});
+
+export const moonPhaseSchema = z.object({
+  longitude: z.number().min(-180).max(180),
+  latitude: z.number().min(-90).max(90),
+  year: z.number().int().min(1).max(3000),
+  month: z.number().int().min(1).max(12),
+  day: z.number().int().min(1).max(31),
+  hour: z.number().int().min(0).max(23),
+  minute: z.number().int().min(0).max(59),
+  // Optional passthrough fields the frontend may still send; they are not
+  // used for the upstream moon-phase call but get the same limits.
+  city: safeString(100).optional(),
+  nation: safeString(100).optional(),
 });
 
 const REQUIRED_BIRTH_FIELDS = [
@@ -128,20 +142,6 @@ export function validateMoonPhaseData(req: Request): number {
   ) {
     return 31;
   }
-
-  const moonPhaseSchema = z.object({
-    longitude: z.number().min(-180).max(180),
-    latitude: z.number().min(-90).max(90),
-    year: z.number().int().min(1).max(3000),
-    month: z.number().int().min(1).max(12),
-    day: z.number().int().min(1).max(31),
-    hour: z.number().int().min(0).max(23),
-    minute: z.number().int().min(0).max(59),
-    // Optional passthrough fields the frontend may still send; they are not
-    // used for the upstream moon-phase call but get the same limits.
-    city: safeString(100).optional(),
-    nation: safeString(100).optional(),
-  });
 
   if (!moonPhaseSchema.safeParse(body).success) {
     return 32;
