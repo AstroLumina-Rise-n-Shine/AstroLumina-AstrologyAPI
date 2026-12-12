@@ -46,7 +46,8 @@
   },
   "allowScripts": {
     "@sentry/node-cpu-profiler": true,
-    "esbuild": true
+    "esbuild": true,
+    "@scarf/scarf@1.4.0": true
   },
   "overrides": {
     "text-encoding": "file:../../vendor/text-encoding-shim"
