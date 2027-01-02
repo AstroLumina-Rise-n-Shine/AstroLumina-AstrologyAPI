@@ -1,7 +1,0 @@
-# Promote.yml contains shell-injection false positives
-# This workflow runs manually via workflow_dispatch, not on PRs,
-# and is restricted to admin users who also control repo access.
-.github/workflows/promote.yml
-
-# Self-reference: exclude this file from semgrep scan (avoids recursive false positives)
-.semgrepignore
