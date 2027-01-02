@@ -90,7 +90,6 @@ const server = app.listen(env.ASTROLOGY_API_SERVER_PORT, () => {
   console.log(
     `🚀 Astrology API running on http://localhost:${env.ASTROLOGY_API_SERVER_PORT}`,
   );
-  console.log(`   Environment: ${env.NODE_ENV}`);
   console.log(`   Node: ${process.version}`);
 });
 

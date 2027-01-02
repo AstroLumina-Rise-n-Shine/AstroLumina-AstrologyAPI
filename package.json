@@ -50,6 +50,6 @@
     "@scarf/scarf@1.4.0": true
   },
   "overrides": {
-    "text-encoding": "file:../../vendor/text-encoding-shim"
+    "glob": "15.0.21"
   }
 }
