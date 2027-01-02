@@ -459,6 +459,8 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_ORG_TOKEN }}
           SENTRY_ORG: astrolumina
           SENTRY_PROJECT: astrolumina-astrology-api
+          # Ignore missing previous commits (common after squash merges or branch rebases)
+          SENTRY_IGNORE_PREVIOUS_COMMITS: true
         with:
           version: ${{ needs.version.outputs.version }}
           projects: astrolumina-astrology-api
